@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 検索エンジンに載せない -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>自己紹介 | ポートフォリオ</title>
+
+  <!-- 表示前にライト/ダークを決める(一瞬ちらつくのを防ぐ)
+       前に選んだモード → なければOSの設定 の順で決まる -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <!-- フォント(Google Fonts): 本文 Zen Maru Gothic(丸ゴシック) / 英字見出し Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- ツールのロゴアイコン(Devicon) https://devicon.dev/ -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+
+  <link rel="stylesheet" href="style.css?v=20261221e">
+</head>
+<body>
+  <!-- 降ってくる雪(script.js で描く) -->
+  <canvas id="snow" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <!-- 左: 名前(画面のいちばん左) / 真ん中: メニュー / 右: 昼夜切り替え -->
+    <div class="header-inner">
+      <a href="index.html" class="site-title"><span class="site-title-name" data-profile="site">ポートフォリオ名</span></a>
+      <nav class="tabs" aria-label="ページ内メニュー">
+        <a class="tab" href="index.html#about">PROFILE</a>
+        <a class="tab" href="index.html#skills">SKILLS</a>
+        <a class="tab" href="index.html#works">WORKS</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button"></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== くわしい自己紹介 ===== -->
+    <section id="about-me" class="tab-panel">
+      <h2 class="part-title"><span>ABOUT ME</span></h2>
+
+      <a class="back-link" href="index.html">トップにもどる</a>
+
+      <div class="hero about-hero">
+        <div class="profile">
+          <img class="profile-icon" src="Images/icon.png" alt="" onerror="this.style.display='none'">
+          <div>
+            <p class="hero-eyebrow">GAME PROGRAMMER</p>
+            <h1 class="profile-name" data-profile="name">あなたの名前</h1>
+            <p class="profile-sub"><span data-profile="school">○○専門学校 ゲーム制作学科</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 見出しや項目は自由に足したり消したりしてOK -->
+      <h2 class="section-title"><span class="section-en">WHO AM I</span>わたしについて</h2>
+      <p class="about-long-text">
+        ゲームプログラマーを目指して、C++やUnityでゲームを作っています。<br>
+        特に、後から機能の追加や変更がしやすい設計や、読みやすいコードを書くことを意識して制作しています。<br>
+        チームで開発するときも、コメントを多めに書くなど、他の人が触りやすいコードを心がけています。
+      </p>
+
+      <!-- 好きなもの -->
+      <h2 class="section-title"><span class="section-en">FAVORITES</span>好きなもの</h2>
+      <p class="about-long-text">
+        手を動かして何かを作ることと、ストーリーのある作品に触れることが好きです。<br>
+        ゲームは遊ぶのも作るのも好きで、ほかにもプラモデルを組み立てたりしています。<br>
+        アニメや映画も好きで、日常的によく観ています。<br>
+        以前は何気なく観ていましたが、ゲームを作り始めてからは、演出や物語の見せ方からゲーム作りのヒントをもらうようになりました。
+      </p>
+
+      <!-- 最近触れた作品: ジャンルごとの箇条書き(PCは3列、スマホは縦に並ぶ) -->
+      <h3 class="fav-heading">最近触れた作品</h3>
+      <div class="fav-groups">
+        <div class="fav-group">
+          <h3 class="fav-group-title">ゲーム</h3>
+          <ul class="fav-list">
+            <li>鬼武者 Way of the Sword</li>
+            <li>マインクラフト</li>
+            <li>DEATH STRANDING</li>
+          </ul>
+        </div>
+        <div class="fav-group">
+          <h3 class="fav-group-title">アニメ</h3>
+          <ul class="fav-list">
+            <li><span title="追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。">チー付与</span></li>
+            <li>ドラゴンボール超 ビルス</li>
+            <li>呪術廻戦</li>
+          </ul>
+        </div>
+        <div class="fav-group">
+          <h3 class="fav-group-title">映画</h3>
+          <ul class="fav-list">
+            <li>ゴジラ-0.0</li>
+            <li>バイオハザード</li>
+            <li>スパイダーマン <span class="nowrap">ブランド・ニュー・デイ</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="back-link back-link-bottom" href="index.html">トップにもどる</a>
+    </section>
+  </main>
+
+  <!-- 札幌っぽい雪の町並み(飾り)。色は style.css の --town-* / --window / --ground / --tram で変わる -->
+  <svg class="town" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <!-- 奥の山(雪をかぶった稜線) -->
+    <path class="town-mountain" d="M0 240 V150 Q120 112 230 128 Q330 66 470 106 Q560 126 640 114 Q760 76 880 118 Q980 140 1080 120 Q1150 108 1200 124 V240 Z"/>
+    <path class="town-mountain-snow" d="M300 84 Q330 66 362 82 L352 88 L342 81 L330 90 L318 83 Z M736 90 Q760 76 792 88 L780 94 L769 87 L756 95 L746 89 Z"/>
+    <!-- 遠くのビル群 -->
+    <g class="town-far">
+      <rect x="0" y="125" width="40" height="97"/>
+      <rect x="50" y="177" width="28" height="45"/>
+      <rect x="83" y="166" width="42" height="56"/>
+      <rect x="132" y="166" width="50" height="56"/>
+      <rect x="190" y="155" width="48" height="67"/>
+      <rect x="248" y="134" width="32" height="88"/>
+      <rect x="283" y="171" width="27" height="51"/>
+      <rect x="313" y="143" width="32" height="79"/>
+      <rect x="351" y="128" width="33" height="94"/>
+      <rect x="392" y="154" width="34" height="68"/>
+      <rect x="429" y="167" width="34" height="55"/>
+      <rect x="467" y="157" width="35" height="65"/>
+      <rect x="509" y="161" width="48" height="61"/>
+      <rect x="566" y="177" width="54" height="45"/>
+      <rect x="627" y="172" width="38" height="50"/>
+      <rect x="668" y="131" width="41" height="91"/>
+      <rect x="714" y="166" width="38" height="56"/>
+      <rect x="756" y="152" width="29" height="70"/>
+      <rect x="787" y="125" width="34" height="97"/>
+      <rect x="824" y="174" width="40" height="48"/>
+      <rect x="873" y="135" width="43" height="87"/>
+      <rect x="926" y="139" width="44" height="83"/>
+      <rect x="972" y="148" width="37" height="74"/>
+      <rect x="1019" y="137" width="52" height="85"/>
+      <rect x="1081" y="142" width="26" height="80"/>
+      <rect x="1116" y="122" width="39" height="100"/>
+      <rect x="1164" y="149" width="29" height="73"/>
+      <rect x="1197" y="167" width="43" height="55"/>
+    </g>
+    <g class="town-far-window">
+      <rect x="6" y="169" width="4" height="5"/>
+      <rect x="26" y="169" width="4" height="5"/>
+      <rect x="26" y="181" width="4" height="5"/>
+      <rect x="16" y="205" width="4" height="5"/>
+      <rect x="26" y="205" width="4" height="5"/>
+      <rect x="56" y="185" width="4" height="5"/>
+      <rect x="148" y="174" width="4" height="5"/>
+      <rect x="168" y="174" width="4" height="5"/>
+      <rect x="138" y="186" width="4" height="5"/>
+      <rect x="158" y="186" width="4" height="5"/>
+      <rect x="168" y="186" width="4" height="5"/>
+      <rect x="168" y="198" width="4" height="5"/>
+      <rect x="216" y="175" width="4" height="5"/>
+      <rect x="206" y="187" width="4" height="5"/>
+      <rect x="226" y="187" width="4" height="5"/>
+      <rect x="264" y="166" width="4" height="5"/>
+      <rect x="254" y="202" width="4" height="5"/>
+      <rect x="299" y="203" width="4" height="5"/>
+      <rect x="329" y="151" width="4" height="5"/>
+      <rect x="319" y="175" width="4" height="5"/>
+      <rect x="329" y="187" width="4" height="5"/>
+      <rect x="357" y="148" width="4" height="5"/>
+      <rect x="357" y="184" width="4" height="5"/>
+      <rect x="367" y="184" width="4" height="5"/>
+      <rect x="357" y="196" width="4" height="5"/>
+      <rect x="408" y="174" width="4" height="5"/>
+      <rect x="408" y="186" width="4" height="5"/>
+      <rect x="435" y="187" width="4" height="5"/>
+      <rect x="445" y="199" width="4" height="5"/>
+      <rect x="493" y="165" width="4" height="5"/>
+      <rect x="473" y="177" width="4" height="5"/>
+      <rect x="525" y="169" width="4" height="5"/>
+      <rect x="545" y="181" width="4" height="5"/>
+      <rect x="582" y="185" width="4" height="5"/>
+      <rect x="602" y="185" width="4" height="5"/>
+      <rect x="592" y="197" width="4" height="5"/>
+      <rect x="602" y="197" width="4" height="5"/>
+      <rect x="572" y="209" width="4" height="5"/>
+      <rect x="582" y="209" width="4" height="5"/>
+      <rect x="633" y="204" width="4" height="5"/>
+      <rect x="643" y="204" width="4" height="5"/>
+      <rect x="674" y="151" width="4" height="5"/>
+      <rect x="684" y="163" width="4" height="5"/>
+      <rect x="740" y="174" width="4" height="5"/>
+      <rect x="840" y="206" width="4" height="5"/>
+      <rect x="850" y="206" width="4" height="5"/>
+      <rect x="879" y="143" width="4" height="5"/>
+      <rect x="889" y="167" width="4" height="5"/>
+      <rect x="899" y="203" width="4" height="5"/>
+      <rect x="978" y="156" width="4" height="5"/>
+      <rect x="998" y="168" width="4" height="5"/>
+      <rect x="988" y="180" width="4" height="5"/>
+      <rect x="978" y="192" width="4" height="5"/>
+      <rect x="978" y="204" width="4" height="5"/>
+      <rect x="988" y="204" width="4" height="5"/>
+      <rect x="1025" y="157" width="4" height="5"/>
+      <rect x="1087" y="162" width="4" height="5"/>
+      <rect x="1087" y="186" width="4" height="5"/>
+      <rect x="1097" y="186" width="4" height="5"/>
+      <rect x="1087" y="198" width="4" height="5"/>
+      <rect x="1132" y="142" width="4" height="5"/>
+      <rect x="1132" y="178" width="4" height="5"/>
+      <rect x="1122" y="190" width="4" height="5"/>
+      <rect x="1180" y="157" width="4" height="5"/>
+      <rect x="1203" y="199" width="4" height="5"/>
+    </g>
+    <!-- 手前のビル -->
+    <g class="town-near">
+      <rect x="10" y="172" width="60" height="50"/>
+      <rect x="78" y="150" width="44" height="72"/>
+      <rect x="130" y="180" width="70" height="42"/>
+      <rect x="206" y="162" width="40" height="60"/>
+      <rect x="910" y="160" width="52" height="62"/>
+      <rect x="970" y="176" width="74" height="46"/>
+      <rect x="1052" y="144" width="46" height="78"/>
+      <rect x="1106" y="168" width="90" height="54"/>
+    </g>
+    <g class="town-roof-snow">
+      <polyline points="9,172 71,172"/>
+      <polyline points="77,150 123,150"/>
+      <polyline points="129,180 201,180"/>
+      <polyline points="205,162 247,162"/>
+      <polyline points="909,160 963,160"/>
+      <polyline points="969,176 1045,176"/>
+      <polyline points="1051,144 1099,144"/>
+      <polyline points="1105,168 1197,168"/>
+    </g>
+    <g>
+      <rect class="town-window" x="30" y="180" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="43" y="180" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="17" y="194" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="56" y="194" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="85" y="158" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="111" y="158" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="85" y="172" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="111" y="172" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="98" y="186" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="111" y="186" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="98" y="200" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="111" y="200" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="176" y="188" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="189" y="188" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="150" y="202" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="176" y="202" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="189" y="202" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="213" y="170" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="226" y="170" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="213" y="184" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="226" y="184" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="213" y="198" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="226" y="198" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="917" y="168" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="930" y="168" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="943" y="182" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="917" y="196" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="943" y="196" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="990" y="184" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1003" y="184" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1016" y="184" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1029" y="184" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="990" y="198" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1029" y="198" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1059" y="152" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1085" y="152" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1059" y="166" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1072" y="166" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1085" y="166" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1059" y="180" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1113" y="176" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1126" y="176" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1139" y="176" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1178" y="176" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1165" y="190" width="7" height="8" rx="1"/>
+      <rect class="town-window" x="1165" y="204" width="7" height="8" rx="1"/>
+    </g>
+    <!-- 時計台(白い壁。時計の針は今の時刻(日本時間)を指す: script.js の setupTownClock) -->
+    <g class="town-clocktower-wall">
+      <rect x="287" y="96" width="36" height="52"/>
+      <rect x="254" y="168" width="102" height="54"/>
+    </g>
+    <g class="town-clocktower-roof">
+      <polygon points="248,170 305,140 362,170"/>
+      <polygon points="282,98 305,72 328,98"/>
+      <rect x="304" y="58" width="2" height="15"/>
+    </g>
+    <g class="town-roof-snow">
+      <polyline points="246,171 305,139 364,171"/>
+      <polyline points="280,99 305,71 330,99"/>
+    </g>
+    <!-- 時計(塔の壁の中に収まる大きさ) -->
+    <circle class="town-clock-face" cx="305" cy="117" r="12"/>
+    <line id="town-clock-hour" class="town-clock-hand town-clock-hour" x1="305" y1="117" x2="305" y2="110.5"/>
+    <line id="town-clock-minute" class="town-clock-hand" x1="305" y1="117" x2="305" y2="107"/>
+    <circle class="town-clock-center" cx="305" cy="117" r="1.4"/>
+    <g class="town-clocktower-window">
+      <rect x="264" y="180" width="9" height="14" rx="1"/>
+      <rect x="282" y="180" width="9" height="14" rx="1"/>
+      <rect x="319" y="180" width="9" height="14" rx="1"/>
+      <rect x="337" y="180" width="9" height="14" rx="1"/>
+      <rect x="298" y="196" width="14" height="26" rx="7"/>
+    </g>
+    <!-- さっぽろテレビ塔 -->
+    <g class="town-tower">
+      <polygon points="566,222 590,128 610,128 634,222 620,222 604,152 596,152 580,222"/>
+      <rect x="583" y="178" width="34" height="3"/>
+      <rect x="588" y="156" width="24" height="3"/>
+      <rect x="578" y="110" width="44" height="18" rx="2"/>
+      <polygon points="588,110 594,60 606,60 612,110"/>
+      <rect x="590" y="54" width="20" height="7"/>
+      <polygon points="597,54 599,16 601,16 603,54"/>
+    </g>
+    <g class="town-roof-snow">
+      <polyline points="576,110 624,110"/>
+      <polyline points="589,54 611,54"/>
+    </g>
+    <rect class="town-clock" x="587" y="114" width="26" height="10" rx="2"/>
+    <circle class="town-lamp town-tower-top" cx="600" cy="16" r="2.5"/>
+    <!-- 赤レンガ庁舎 -->
+    <g class="town-brick">
+      <rect x="750" y="178" width="140" height="44"/>
+      <polygon points="746,180 760,168 880,168 894,180"/>
+      <rect x="752" y="160" width="16" height="10"/>
+      <polygon points="750,161 760,150 770,161"/>
+      <rect x="872" y="160" width="16" height="10"/>
+      <polygon points="870,161 880,150 890,161"/>
+      <rect x="806" y="146" width="28" height="24"/>
+      <path d="M804 148 Q820 120 836 148 Z"/>
+      <rect x="819" y="112" width="2" height="12"/>
+      <rect x="812" y="196" width="16" height="26" rx="8"/>
+    </g>
+    <g class="town-roof-snow">
+      <polyline points="744,181 760,167 880,167 896,181"/>
+      <polyline points="748,162 760,149 772,162"/>
+      <polyline points="868,162 880,149 892,162"/>
+      <path d="M806 146 Q820 122 834 146"/>
+    </g>
+    <g>
+      <rect class="town-window" x="758" y="188" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="772" y="188" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="786" y="188" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="800" y="188" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="842" y="188" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="856" y="188" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="870" y="188" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="758" y="203" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="772" y="203" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="786" y="203" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="800" y="203" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="842" y="203" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="856" y="203" width="6" height="9" rx="3"/>
+      <rect class="town-window" x="870" y="203" width="6" height="9" rx="3"/>
+    </g>
+    <!-- 大通公園の木と街灯 -->
+    <g class="town-near">
+      <rect x="398.5" y="200" width="3" height="22"/>
+      <circle cx="400" cy="196" r="13"/>
+      <rect x="434.5" y="200" width="3" height="22"/>
+      <circle cx="436" cy="196" r="13"/>
+      <rect x="468.5" y="200" width="3" height="22"/>
+      <circle cx="470" cy="196" r="13"/>
+      <rect x="504.5" y="200" width="3" height="22"/>
+      <circle cx="506" cy="196" r="13"/>
+      <rect x="538.5" y="200" width="3" height="22"/>
+      <circle cx="540" cy="196" r="13"/>
+      <rect x="658.5" y="200" width="3" height="22"/>
+      <circle cx="660" cy="196" r="13"/>
+      <rect x="692.5" y="200" width="3" height="22"/>
+      <circle cx="694" cy="196" r="13"/>
+      <rect x="726.5" y="200" width="3" height="22"/>
+      <circle cx="728" cy="196" r="13"/>
+    </g>
+    <g class="town-tree-snow">
+      <path d="M388 192 Q400 176 412 192 Q400 186 388 192 Z"/>
+      <path d="M424 192 Q436 176 448 192 Q436 186 424 192 Z"/>
+      <path d="M458 192 Q470 176 482 192 Q470 186 458 192 Z"/>
+      <path d="M494 192 Q506 176 518 192 Q506 186 494 192 Z"/>
+      <path d="M528 192 Q540 176 552 192 Q540 186 528 192 Z"/>
+      <path d="M648 192 Q660 176 672 192 Q660 186 648 192 Z"/>
+      <path d="M682 192 Q694 176 706 192 Q694 186 682 192 Z"/>
+      <path d="M716 192 Q728 176 740 192 Q728 186 716 192 Z"/>
+    </g>
+    <g class="town-near">
+      <rect x="417" y="178" width="2" height="44"/>
+      <rect x="522" y="178" width="2" height="44"/>
+      <rect x="643" y="178" width="2" height="44"/>
+      <rect x="744" y="178" width="2" height="44"/>
+    </g>
+    <circle class="town-lamp" cx="418" cy="176" r="4"/>
+    <circle class="town-lamp" cx="523" cy="176" r="4"/>
+    <circle class="town-lamp" cx="644" cy="176" r="4"/>
+    <circle class="town-lamp" cx="745" cy="176" r="4"/>
+    <!-- 積もった雪の地面(下のフッターにつながる)と線路 -->
+    <path class="town-ground" d="M0 220 Q150 212 300 219 T600 218 T900 219 T1200 215 V240 H0 Z"/>
+    <rect class="town-rail" x="0" y="232" width="1200" height="2"/>
+    <!-- 路面電車(左から右へゆっくり走る) -->
+    <g class="town-tram">
+      <polyline class="town-tram-wire" points="26,198 34,186 42,198"/>
+      <rect class="town-tram-body" x="0" y="200" width="74" height="30" rx="5"/>
+      <rect class="town-tram-roof" x="3" y="197" width="68" height="5" rx="2"/>
+      <rect class="town-window" x="7" y="206" width="9" height="10" rx="1"/>
+      <rect class="town-window" x="20" y="206" width="9" height="10" rx="1"/>
+      <rect class="town-window" x="33" y="206" width="9" height="10" rx="1"/>
+      <rect class="town-window" x="46" y="206" width="9" height="10" rx="1"/>
+      <rect class="town-window" x="59" y="206" width="9" height="10" rx="1"/>
+      <rect class="town-tram-stripe" x="0" y="220" width="74" height="3"/>
+    </g>
+  </svg>
+
+  <footer class="site-footer">
+    <div class="container">&copy; <span data-profile="site">ポートフォリオ名</span></div>
+  </footer>
+
+  <!-- ポートフォリオ名・名前・学校名は profile.js で設定する(トップページと共通) -->
+  <script src="profile.js"></script>
+  <script src="script.js?v=20261211c"></script>
+</body>
+</html>

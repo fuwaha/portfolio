@@ -1,0 +1,9 @@
+# 公開しないもの
+Images/GALAXYWAR_original.mkv
+_backup_about/
+_backup_fav_tiles/
+favorites.js
+
+# Windowsが勝手に作るファイル
+Thumbs.db
+desktop.ini

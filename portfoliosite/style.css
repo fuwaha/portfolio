@@ -1,0 +1,1547 @@
+/* ============================================================
+   テーマ「雪の降る町」
+   ダーク = 雪の夜(紺の空に街灯・窓明かりのあったかいオレンジ)
+   ライト = 雪の昼(白〜淡い青、差し色はマフラーの赤)
+   色やフォントはここでまとめて変えられる
+   ============================================================ */
+:root {
+  --bg: #141c30;
+  --bg-soft: #1b2540;
+  --sky-top: #0d1324;     /* 空の上のほう */
+  --sky-bottom: #24314f;  /* 空の下のほう */
+  --surface: #1d2742;
+  --surface-glass: rgba(29, 39, 66, 0.72); /* すりガラス(窓越し)っぽいカード */
+  --surface-hover: #233050;
+  --text: #eef2f8;
+  --text-sub: #9eabc4;
+  --accent: #f4b860;      /* 街灯・窓明かりのオレンジ(メイン) */
+  --accent-2: #9cc3ee;    /* 氷っぽい水色(サブ) */
+  --accent-3: #e8827a;    /* マフラーの赤(タグ用) */
+  --border: #2e3b5c;
+  --on-accent: #241a0c;   /* アクセント色の上に乗る文字色 */
+  --header-bg: rgba(16, 23, 40, 0.78);
+  --snow: #f4f7fc;        /* カードの上に積もる雪 */
+  --snow-shadow: rgba(0, 0, 0, 0.25);
+  --snow-flake: rgba(255, 255, 255, 0.85); /* 降ってくる雪(script.js が読む) */
+  --town-far: #1f2b48;    /* 遠くの町並み */
+  --town-near: #121a2d;   /* 手前の家 */
+  --window: #f6c56f;      /* 窓の灯り */
+  --ground: #b9c6dc;      /* 積もった雪の地面 */
+  --town-mountain: #26314f;  /* 奥の山 */
+  --town-brick: #5e2a2c;     /* 赤レンガ庁舎 */
+  --tower: #8a3324;          /* テレビ塔の赤 */
+  --clocktower-wall: #a7b1c6;   /* 時計台の白い壁(夜は月明かりで青白く) */
+  --clocktower-roof: #3b2f3d;
+  --clock-face: #f1ece0;
+  --tram: #2f5f55;           /* 路面電車 */
+  --ground-text: #26324d;
+  --celestial: #f5edd3;   /* 月(背景に script.js が描く) */
+  --celestial-glow: rgba(245, 237, 211, 0.35);
+  --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  --glow: 0 0 22px rgba(244, 184, 96, 0.28); /* ふんわり灯りがともる感じ */
+  --radius: 18px;
+  --header-h: 64px;      /* ヘッダーの高さ(大見出しが貼り付く位置) */
+  /* ゲームのカセット風カード */
+  --cart: #3b4662;         /* プラスチック本体 */
+  --cart-light: #4c5878;   /* 本体の上のほう(光が当たってるところ) */
+  --cart-dark: #252e44;    /* 溝・ふち */
+  --cart-label: #f2eee5;   /* ラベル(シール)の紙の色 */
+  --cart-shadow: rgba(0, 0, 0, 0.35);
+  --max-width: 960px;
+  --font-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif;
+  --font-en: "Quicksand", "Zen Maru Gothic", sans-serif;
+  color-scheme: dark;
+}
+
+/* ---------- ライトモード(雪の昼)の色 ---------- */
+:root[data-theme="light"] {
+  /* 雪の昼。真っ白だとまぶしいので、少し曇り空っぽく明るさを落としている */
+  --bg: #dde5ee;
+  --bg-soft: #cfd9e5;
+  --sky-top: #b8c8da;
+  --sky-bottom: #dde5ee;
+  --surface: #f0f3f7;
+  --surface-glass: rgba(240, 243, 247, 0.82);
+  --surface-hover: #f6f8fb;
+  --text: #1f2a44;
+  --text-sub: #5d6a84;
+  --accent: #c2473d;      /* マフラーの赤 */
+  --accent-2: #3d6aa6;    /* 冬の空の青 */
+  --accent-3: #2c7a64;    /* もみの木の緑 */
+  --border: #c4cfdc;
+  --on-accent: #ffffff;
+  --header-bg: rgba(230, 236, 243, 0.88);
+  --snow: #f4f6f9;
+  --snow-shadow: rgba(61, 90, 130, 0.22);
+  --snow-flake: rgba(150, 172, 204, 0.75);
+  --town-far: #b3c2d5;
+  --town-near: #8a9db7;
+  --window: #dce5ef;
+  --ground: #eef2f6;
+  --ground-text: #5d6a84;
+  --town-mountain: #ccd7e4;
+  --town-brick: #9c3b2f;
+  --tower: #d4492b;
+  --clocktower-wall: #eeebe3;
+  --clocktower-roof: #8c3f3a;
+  --clock-face: #f7f5ef;
+  --tram: #4f9a7e;
+  --celestial: #ffd885;   /* 冬の太陽 */
+  --celestial-glow: rgba(255, 205, 120, 0.5);
+  --shadow: 0 12px 30px rgba(40, 60, 100, 0.12);
+  --glow: 0 0 18px rgba(194, 71, 61, 0.18);
+  --cart: #b5becc;
+  --cart-light: #c9d1dc;
+  --cart-dark: #8b97ab;
+  --cart-label: #f6f4ef;
+  --cart-shadow: rgba(40, 60, 100, 0.22);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom)) fixed, var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+/* 降ってくる雪(script.js で描く)。中身より後ろに置く */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+a { color: var(--accent); }
+
+::selection { background: var(--accent); color: var(--on-accent); }
+
+/* ボタンやカードなど、クリックするところの文字は選択できないようにする
+   (自己紹介や作品の説明文は、コピーできるよう選択できるまま) */
+.site-header,
+.part-title,
+.section-en,
+.tab,
+.theme-toggle,
+.skill,
+.skill-chip,
+.work-tile,
+.featured-card,
+.works-toolbar,
+.work-detail-close,
+.work-tags,
+.link-button,
+.profile-more,
+.back-link,
+.site-footer {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 画像をドラッグで持ち上げられないように */
+img { -webkit-user-drag: none; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* カードの位置の基準(中の飾りやボタンを置くため) */
+.hero,
+.featured-card,
+.skill,
+.work-tile {
+  position: relative;
+}
+
+/* ---------- ヘッダーとタブ ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* 3列: 名前(左はし) / メニュー(真ん中) / 昼夜ボタン(右はし) */
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 24px;
+}
+
+.header-inner .theme-toggle { justify-self: end; }
+
+.site-title {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* ライト/ダーク(昼/夜)切り替えボタン */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--text);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.3s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+  transform: rotate(20deg);
+}
+
+/* タブは雪が積もった看板っぽく */
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  position: relative;
+  padding: 5px 14px 5px 26px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-sub);
+  font: inherit;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+/* ゲームのメニューっぽく: 選ばれているタブに ▶ カーソルが点滅する */
+.tab::before {
+  content: "▶";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.65rem;
+  opacity: 0;
+}
+
+.tab:hover { color: var(--text); }
+.tab:hover::before { opacity: 0.4; }
+
+.tab.is-active { color: var(--accent); }
+
+.tab.is-active::before { opacity: 1; animation: cursor-blink 1s steps(1) infinite; }
+
+/* ▶ カーソルの点滅 */
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- 共通 ---------- */
+main.container { padding-top: 48px; padding-bottom: 40px; }
+
+/* PROFILE と WORKS は1ページに並べる。ボタンでスクロールしたとき、
+   上に固定されたヘッダーに見出しが隠れないよう少し余白をとる */
+html { scroll-padding-top: 88px; }
+
+#skills,
+#works {
+  margin-top: 120px;
+}
+
+/* PROFILE / WORKS の大きな見出し(区切り)。中央ぞろえで左右に線 */
+.part-title {
+  /* スクロールしても、そのセクションの間はヘッダーのすぐ下・真ん中に貼り付いたまま。
+     次のセクションに入ると押し出されて、次の大見出しに入れ替わる */
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 48px;
+  font-family: var(--font-en);
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.18em;
+  color: var(--text);
+  text-align: center;
+}
+
+/* letter-spacing で右にずれる分を戻す */
+.part-title span { margin-right: -0.18em; }
+
+.part-title::before,
+.part-title::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-2));
+  opacity: 0.6;
+}
+
+.part-title::after { background: linear-gradient(90deg, var(--accent-2), transparent); }
+
+/* リンクはページのいちばん下 */
+.links-section {
+  margin-top: 96px;
+  text-align: center;
+}
+
+.links-section .link-list { justify-content: center; }
+
+.section-title {
+  margin: 64px 0 20px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.section-en {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-en);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+}
+
+.section-en::before { content: "❄ "; color: var(--accent-2); letter-spacing: 0; }
+
+.tab-panel > .section-title:first-child { margin-top: 0; }
+.part-title + .section-title { margin-top: 0; }
+
+/* スクロールでふわっと出る(script.js で .reveal を付ける) */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- 自己紹介 ---------- */
+.hero {
+  padding: 44px 36px 36px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow: var(--shadow);
+}
+
+
+.profile {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.profile-icon {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--snow);
+  box-shadow: 0 0 0 1px var(--border), var(--shadow);
+}
+
+.hero-eyebrow {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+}
+
+.profile-name {
+  margin: 2px 0 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.profile-sub { margin: 8px 0 0; color: var(--text-sub); }
+
+.hero-catch {
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 2px dotted var(--border);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* 名前はクリックでくわしい自己紹介へ */
+.profile-name-link {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 3px no-repeat;
+  transition: background-size 0.3s ease, color 0.2s;
+}
+
+.profile-name-link:hover { color: var(--accent); background-size: 100% 3px; }
+
+/* 簡単な自己紹介(ヒーローの中) */
+.hero-intro {
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 2px dotted var(--border);
+  color: var(--text);
+}
+
+/* 「くわしい自己紹介を見る」「トップにもどる」 */
+.profile-more,
+.back-link {
+  position: relative;
+  display: inline-block;
+  margin-top: 12px;
+  padding-left: 1.2em;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.profile-more::before,
+.back-link::before {
+  content: "▶";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  font-size: 0.7em;
+}
+
+.back-link::before { content: "◀"; }
+
+.profile-more:hover::before,
+.back-link:hover::before { animation: cursor-blink 1s steps(1) infinite; }
+
+.profile-more:hover,
+.back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* くわしい自己紹介ページ(about.html) */
+.back-link { margin: 0 0 24px; }
+.back-link-bottom { margin: 56px 0 0; }
+
+.about-long-text { margin: 0; color: var(--text); line-height: 2; }
+
+/* ヘッダーのメニューがリンク(<a>)のとき用 */
+a.tab { text-decoration: none; display: inline-block; }
+
+.skill-list, .link-list { list-style: none; padding: 0; margin: 0; }
+
+.skill-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px 12px;
+  /* 詳細を開いたカードだけ伸びるように(隣のカードを引っ張らない) */
+  align-items: start;
+}
+
+/* スキルカード = 小さいカセット(形や色は下の「ゲームのカセット風」でまとめて決めている) */
+.skill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 14px 26px;
+}
+
+.skill-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-bottom: 4px;
+  color: var(--accent-2);
+}
+
+.skill-name { font-weight: 700; font-size: 0.95rem; }
+
+/* 技術名の横に使用年数を大きめ・太字で */
+.skill-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 年数バッジ: 3年以上=赤 / 2年=オレンジ / 1年=緑 / 1年未満=青
+   (HTML の years-3 / years-2 / years-1 / years-0 で色が決まる)
+   色はニットっぽく少しくすませた冬の色 */
+.skill-years {
+  padding: 0 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--years-c, var(--text-sub));
+  background: color-mix(in srgb, var(--years-c, var(--text-sub)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--years-c, var(--text-sub)) 45%, transparent);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.years-3 { --years-c: #ec8a82; }
+.years-2 { --years-c: #eba86c; }
+.years-1 { --years-c: #8fc79c; }
+.years-0 { --years-c: #92b6e2; }
+
+:root[data-theme="light"] .years-3 { --years-c: #b5413a; }
+:root[data-theme="light"] .years-2 { --years-c: #ad6024; }
+:root[data-theme="light"] .years-1 { --years-c: #3a7a51; }
+:root[data-theme="light"] .years-0 { --years-c: #3b63a0; }
+
+/* Devicon にないツール用の文字アイコン */
+.skill-icon-text {
+  font-family: var(--font-en);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+/* その他の使用経験(バーなしの小さいチップ) */
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skill-chip {
+  display: inline-flex;
+  padding: 6px 14px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: border-color 0.2s;
+}
+
+.skill-chip:hover { border-color: var(--accent); }
+
+.skill-chip-name { font-weight: 700; font-size: 0.9rem; }
+
+.skill-desc { color: var(--text-sub); font-size: 0.85rem; }
+
+.skill-group-title {
+  margin: 28px 0 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.section-title + .skill-group-title,
+.part-title + .skill-group-title { margin-top: 0; }
+
+/* スキルで使った技術: 最初から3つまでチップで見せて、残りは「+N」で開く */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.skill-tags li {
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 32%, transparent);
+  border-radius: 999px;
+}
+
+.skill-more summary {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.skill-more summary::-webkit-details-marker { display: none; }
+
+.skill-more summary:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+.skill-more-close,
+.skill-more[open] .skill-more-open { display: none; }
+
+.skill-more[open] .skill-more-close { display: inline; }
+
+/* 開いたら「閉じる」を中身の下に出す */
+.skill-more[open] { display: flex; flex-direction: column-reverse; align-items: flex-start; }
+
+.skill-more .skill-tags { margin-top: 4px; }
+
+/* 使用歴をレベル表示
+   経験値 = 使用月数 + 関連スキル1つにつき2 + 作品ありで5
+   Lv1=5, Lv2=15, Lv3=30, Lv4=50…(必要量が5ずつ増える)、バーは今のレベル内の進み具合 */
+.skill-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 4px;
+}
+
+.skill-lv {
+  min-width: 3.2em;
+  font-family: var(--font-en);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.exp-bar {
+  flex: 1;
+  height: 8px;
+  background: color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.exp-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, var(--snow)), var(--accent));
+  border-radius: inherit;
+}
+
+.link-list { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: border-color 0.2s, box-shadow 0.2s, color 0.2s, transform 0.2s;
+}
+
+.link-button i { font-size: 1.3rem; }
+
+.link-button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+/* ---------- 制作物(WORKS) ---------- */
+/* 上の段: 種類のドロップダウン(左) と 横スクロールの左右ボタン(右) */
+.works-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.works-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.works-select-wrap { position: relative; display: inline-block; }
+
+/* ドロップダウンの ▼ */
+.works-select-wrap::after {
+  content: "▼";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.65rem;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.works-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 8px 44px 8px 18px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.works-select:hover { border-color: var(--accent); box-shadow: var(--glow); }
+
+.works-select option { color: var(--text); background: var(--surface); }
+
+.works-nav { display: flex; gap: 8px; }
+
+.works-nav-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 0.8rem;
+  color: var(--accent);
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.works-nav-button:hover:not(:disabled) { border-color: var(--accent); box-shadow: var(--glow); }
+
+.works-nav-button:disabled { opacity: 0.3; cursor: default; }
+
+/* 作品一覧: 横スクロール。右にまだ続きがあるときは右はしをフェード */
+.works-scroller {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding: 18px 6px 20px;
+  margin: 0 -6px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent-2) 60%, transparent) transparent;
+}
+
+.works-scroller.has-more {
+  -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, #000 82%, transparent);
+}
+
+.works-scroller > .work-tile {
+  flex: 0 0 clamp(220px, 30%, 280px);
+  scroll-snap-align: start;
+}
+
+.works-scroller > .works-empty { flex: 1; }
+
+/* 詳細カード(作品をクリックすると一覧のすぐ下に出る) */
+/* 高さ0 → 中身の高さまで、にゅっと開く(時間は script.js の DETAIL_ANIM_MS と合わせる) */
+.work-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.4s ease, opacity 0.3s ease;
+}
+
+.work-detail.is-open { grid-template-rows: 1fr; opacity: 1; }
+
+.work-detail-inner {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+
+/* 中のカードも少し上からすべり降りてくる */
+.work-detail .work-card { transform: translateY(-16px); transition: transform 0.4s ease, border-color 0.25s; }
+.work-detail.is-open .work-card { transform: none; }
+
+/* 作品から作品に切り替えるとき: 前のカードの上に新しいカードがかぶさる */
+.work-detail-inner { transition: height 0.4s ease; }
+
+.work-detail .work-card.is-leaving {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  animation: card-leave 0.4s ease both;
+}
+
+.work-detail .work-card.is-arriving {
+  position: relative;
+  z-index: 1;
+  animation: card-cover 0.4s ease both;
+}
+
+@keyframes card-cover {
+  from { opacity: 0; transform: translateY(-14px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes card-leave {
+  from { opacity: 1; }
+  to   { opacity: 0; transform: scale(0.98); }
+}
+
+.work-detail .work-card { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+.work-detail .work-card:hover { transform: none; }
+.work-detail .work-card:hover .work-thumb { transform: none; }
+
+/* 詳細カードはサムネなしで1列(説明 → 動画と画像を横並び → リンク) */
+.work-detail .work-card { grid-template-columns: 1fr; }
+
+/* 動画と画像を横に並べる */
+.work-media-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.work-media-row.is-single { grid-template-columns: 1fr; }
+
+/* 画像が横半分のときは、列を最大3つまでにしておく(小さくなりすぎないように) */
+.work-media-row:not(.is-single) .work-gallery { grid-template-columns: repeat(min(var(--cols, 3), 3), minmax(0, 1fr)); }
+.work-media-row:not(.is-single) .work-gallery[data-count="1"] { max-width: none; }
+
+.work-detail-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.work-detail-close:hover { border-color: var(--accent); color: var(--accent); }
+
+/* 作品タイル = カセット(形や色は下の「ゲームのカセット風」でまとめて決めている) */
+.work-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px 0;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ラベルの中の画像 */
+.work-tile-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--accent-2) 30%, transparent), color-mix(in srgb, var(--accent) 22%, transparent)),
+    #dfe6ef;
+}
+
+.work-tile-thumb .work-thumb { position: absolute; inset: 0; }
+
+.work-tile:hover .work-thumb { transform: scale(1.05); }
+
+/* 画像がないときの文字 */
+.work-tile-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-en);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ラベルの下(本体部分): ジャンルとバッジ。右下に溝が入るので右を空ける */
+.work-tile-info { display: flex; flex-direction: column; padding: 8px 4px 34px; }
+
+/* ホバーでタイトルの前に ▶ カーソル */
+.work-tile-title { position: relative; display: block; padding: 8px 4px 2px; font-weight: 700; font-size: 1.05rem; line-height: 1.4; transition: padding 0.15s, color 0.15s; }
+
+/* 選んでいる作品にも ▶ を出しておく */
+.work-tile:hover .work-tile-title,
+.work-tile.is-selected .work-tile-title { padding-left: 1.4em; color: var(--accent); }
+
+.work-tile:hover .work-tile-title::before,
+.work-tile.is-selected .work-tile-title::before {
+  content: "▶";
+  position: absolute;
+  left: 4px;
+  top: calc(8px + 0.15em);
+  font-size: 0.75em;
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+.work-tile-genre { margin-top: 2px; color: var(--text-sub); font-size: 0.82rem; }
+
+.work-tile-badge {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 1px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 999px;
+}
+
+/* スクロールバーが出たり消えたりしても横にずれないように */
+html { scrollbar-gutter: stable; }
+
+.works-empty {
+  margin: 0;
+  padding: 56px;
+  text-align: center;
+  color: var(--text-sub);
+  background: var(--surface-glass);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.work-card {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s, background 0.3s;
+}
+
+.work-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow), var(--glow);
+}
+
+.work-card:not(:has(.work-thumb-wrap)) { grid-template-columns: 1fr; }
+
+/* サムネ: PCではカードの高さいっぱい(最低16:9)、スマホでは16:9 */
+.work-thumb-wrap {
+  position: relative;
+  min-height: 202px; /* 360px幅の16:9 */
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.work-thumb-wrap .work-thumb { position: absolute; inset: 0; }
+
+.work-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.work-card:hover .work-thumb { transform: scale(1.05); }
+
+.work-body { padding: 24px 28px; }
+
+.work-title { margin: 0; font-size: 1.4rem; line-height: 1.4; }
+
+.work-meta { margin: 6px 0 0; color: var(--text-sub); font-size: 0.88rem; }
+
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+
+.work-tag {
+  padding: 2px 12px;
+  font-family: var(--font-en);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+/* タグの色をローテーション(灯り → 氷 → マフラー) */
+.work-tag:nth-child(3n+2) {
+  color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent-2) 40%, transparent);
+}
+
+.work-tag:nth-child(3n+3) {
+  color: var(--accent-3);
+  background: color-mix(in srgb, var(--accent-3) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent-3) 40%, transparent);
+}
+
+.work-summary { margin: 14px 0 0; }
+
+.work-points {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-sub);
+  font-size: 0.93rem;
+}
+
+.work-points li { position: relative; padding-left: 1.4em; }
+
+.work-points li::before {
+  content: "❄";
+  position: absolute;
+  left: 0;
+  font-size: 0.85em;
+  color: var(--accent-2);
+}
+
+/* ポップアップの動画・画像 */
+.work-media-title {
+  margin: 24px 0 10px;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.work-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.work-video iframe,
+.work-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* 画像の並び: 列の数(--cols)は script.js が枚数で決める。1枚なら大きめ、多いほど小さく */
+.work-gallery {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 10px;
+}
+
+.work-gallery[data-count="1"] { max-width: 70%; }
+
+.work-gallery-item { cursor: zoom-in; }
+
+.work-gallery-item {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.work-gallery-item:hover { border-color: var(--accent); box-shadow: var(--glow); }
+
+.work-gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.work-gallery-item img { transition: transform 0.3s ease; }
+.work-gallery-item:hover img { transform: scale(1.05); }
+
+/* ---------- 画像の拡大表示(ライトボックス) ---------- */
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+  animation: lightbox-in 0.25s ease both;
+}
+
+.lightbox::backdrop {
+  background: rgba(8, 12, 24, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+html:has(.lightbox[open]) { overflow: hidden; }
+
+.lightbox-image {
+  max-width: min(92vw, 1400px);
+  max-height: 84vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-image.is-changing { animation: lightbox-change 0.25s ease; }
+
+@keyframes lightbox-change {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover { background: rgba(255, 255, 255, 0.25); }
+
+.lightbox-close { top: 18px; right: 18px; font-size: 1.8rem; line-height: 1; }
+.lightbox-nav { top: 50%; transform: translateY(-50%); font-size: 1rem; }
+.lightbox-prev { left: 18px; }
+.lightbox-next { right: 18px; }
+
+.lightbox-counter {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.work-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+.work-link {
+  padding: 8px 18px;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.work-link:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--glow);
+}
+
+/* ---------- いちばん見てほしい作品(自己紹介タブ) ---------- */
+.featured-card {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow: var(--shadow);
+  transition: border-color 0.25s, transform 0.3s, box-shadow 0.3s;
+}
+
+.featured-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  transform: translateY(-5px);
+  box-shadow: var(--shadow), var(--glow);
+}
+
+.featured-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 6px) calc(var(--radius) + 6px) 0 0;
+  background: var(--bg-soft);
+}
+
+.featured-media .work-tile-placeholder { position: absolute; inset: 0; }
+
+.featured-video,
+.featured-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.featured-card:hover .featured-video,
+.featured-card:hover .featured-thumb { transform: scale(1.03); }
+
+.featured-body { padding: 22px 28px 24px; }
+
+.featured-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+
+.featured-title {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.featured-genre { color: var(--text-sub); font-size: 0.9rem; }
+
+.featured-more {
+  display: inline-block;
+  margin-top: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+
+.featured-card:hover .featured-more { transform: translateX(4px); }
+
+.featured-card:hover .featured-more::before {
+  content: "▶ ";
+  font-size: 0.8em;
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+/* ---------- 町並み(ページのいちばん下) ---------- */
+/* 札幌っぽい町並み: 奥の山 → ビル群とテレビ塔 → 時計台・赤レンガ・大通公園 → 路面電車 */
+.town {
+  display: block;
+  width: 100%;
+  height: 230px;
+  margin-top: 24px;
+}
+
+.town-mountain { fill: var(--town-mountain); }
+.town-mountain-snow { fill: var(--snow); opacity: 0.85; }
+.town-far-window { fill: var(--window); opacity: 0.55; }
+.town-brick { fill: var(--town-brick); }
+.town-tower { fill: var(--tower); }
+
+/* 時計台 */
+.town-clocktower-wall { fill: var(--clocktower-wall); }
+.town-clocktower-roof { fill: var(--clocktower-roof); }
+.town-clocktower-window { fill: var(--town-near); opacity: 0.7; }
+.town-clock-face { fill: var(--clock-face); stroke: var(--clocktower-roof); stroke-width: 1.5; }
+.town-clock-hand { stroke: #2a2a33; stroke-width: 1.6; stroke-linecap: round; }
+.town-clock-hour { stroke-width: 2.2; }
+.town-clock-center { fill: #2a2a33; }
+:root:not([data-theme="light"]) .town-clocktower-window { fill: var(--window); opacity: 1; filter: drop-shadow(0 0 5px var(--window)); }
+:root:not([data-theme="light"]) .town-clock-face { filter: drop-shadow(0 0 6px rgba(255, 240, 200, 0.6)); }
+.town-tree-snow { fill: var(--snow); }
+.town-clock { fill: var(--window); }
+.town-rail { fill: var(--town-far); opacity: 0.6; }
+
+/* 路面電車 */
+.town-tram { animation: tram-run 48s linear infinite; }
+.town-tram-body { fill: var(--tram); }
+.town-tram-roof { fill: var(--snow); }
+.town-tram-stripe { fill: var(--snow); opacity: 0.7; }
+.town-tram-wire { fill: none; stroke: var(--town-near); stroke-width: 2; }
+
+@keyframes tram-run {
+  from { transform: translateX(-120px); }
+  to   { transform: translateX(1260px); }
+}
+
+/* 夜はテレビ塔の時計がぼんやり光って、てっぺんがゆっくり点滅 */
+:root:not([data-theme="light"]) .town-clock { filter: drop-shadow(0 0 5px var(--window)); }
+:root:not([data-theme="light"]) .town-tower-top { fill: #ff6b6b; animation: tower-blink 2.4s ease-in-out infinite; }
+
+@keyframes tower-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.town-far { fill: var(--town-far); }
+.town-near { fill: var(--town-near); }
+.town-roof-snow { fill: none; stroke: var(--snow); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.town-window { fill: var(--window); }
+.town-lamp { fill: var(--window); }
+.town-ground { fill: var(--ground); }
+
+/* 夜は窓と街灯がぽっと光る */
+:root:not([data-theme="light"]) .town-window,
+:root:not([data-theme="light"]) .town-lamp {
+  filter: drop-shadow(0 0 6px var(--window));
+}
+
+:root:not([data-theme="light"]) .town-window { animation: window-flicker 6s ease-in-out infinite; }
+:root:not([data-theme="light"]) .town-window:nth-of-type(3n) { animation-delay: -2s; }
+:root:not([data-theme="light"]) .town-window:nth-of-type(4n) { animation-delay: -4s; }
+
+@keyframes window-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.78; }
+}
+
+/* ---------- フッター(積もった雪の地面) ---------- */
+.site-footer {
+  padding: 8px 0 28px;
+  color: var(--ground-text);
+  background: var(--ground);
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.site-footer .container::before { content: "☃ "; font-size: 1.2em; }
+
+/* ============================================================
+   ゲームのカセット風カード(スキルカード・作品タイル)
+   形: 上の左側が一段低くて、右上の角が斜めに欠けている
+   本体: プラスチックっぽいグラデーション、下に横線の溝
+   ラベル(.cart-label): 紙のシールが貼ってある感じ
+   ============================================================ */
+.skill,
+.work-tile {
+  --cut: 18px;   /* 右上の欠け */
+  --step: 6px;   /* 左上の段差 */
+  background: linear-gradient(180deg, var(--cart-light), var(--cart) 38%, var(--cart));
+  border: none;
+  border-radius: 0 0 10px 10px;
+  clip-path: polygon(0 var(--step), 34% var(--step), calc(34% + var(--step)) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 2px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 -4px 0 var(--cart-dark);
+  /* opacity はスクロールでふわっと出る演出(.reveal)用 */
+  transition: transform 0.25s ease, opacity 0.7s ease;
+}
+
+/* 形で切り取っているので、キーボード操作の枠はラベルに出す */
+.work-tile:focus-visible { outline: none; }
+.work-tile:focus-visible .cart-label { box-shadow: 0 0 0 2px var(--cart-dark), 0 0 0 5px var(--accent); }
+
+.skill { --cut: 14px; --step: 5px; }
+
+/* 影は形で切り取られないよう、並べている枠に付ける */
+.skill-list,
+.works-scroller {
+  filter: drop-shadow(0 6px 8px var(--cart-shadow));
+}
+
+/* 下の溝(右下に横線) */
+.skill::after,
+.work-tile::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  width: 38%;
+  height: 12px;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, var(--cart-dark) 0 2px, transparent 2px 4px);
+  opacity: 0.8;
+}
+
+.skill::after { width: 30%; height: 8px; bottom: 9px; }
+
+/* ラベル(シール)。中の文字はいつも紙の上なので濃い色にする */
+.cart-label {
+  --text: #1f2a44;
+  --text-sub: #5d6a84;
+  --accent: #b8541f;
+  --accent-2: #3d6aa6;
+  display: block;
+  padding: 6px 6px 6px;
+  color: var(--text);
+  background: var(--cart-label);
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--cart-dark), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.cart-label .years-3 { --years-c: #b5413a; }
+.cart-label .years-2 { --years-c: #ad6024; }
+.cart-label .years-1 { --years-c: #3a7a51; }
+.cart-label .years-0 { --years-c: #3b63a0; }
+
+.skill .cart-label { display: flex; flex-direction: column; padding: 8px 10px 8px; margin-bottom: 8px; }
+
+/* ホバーでちょっと持ち上がる */
+.skill:hover,
+.work-tile:hover { transform: translateY(-6px); }
+
+/* 作品をクリックしたら「カチッ」と差し込まれたみたいに沈む */
+.work-tile.is-selected {
+  transform: translateY(6px);
+  animation: cart-insert 0.3s ease;
+}
+
+.work-tile.is-selected .cart-label { box-shadow: 0 0 0 2px var(--cart-dark), 0 0 0 4px var(--accent); }
+
+@keyframes cart-insert {
+  0%   { transform: translateY(-6px); }
+  60%  { transform: translateY(9px); }
+  100% { transform: translateY(6px); }
+}
+
+/* 横スクロールの一覧は、持ち上がっても上が切れないよう余白を多めに */
+.works-scroller { padding-top: 22px; }
+
+/* ---------- ABOUT ME の好きなもの(ゲーム / アニメ / 映画 の箇条書き) ---------- */
+/* 小見出し「最近触れた作品」(左に短い線) */
+.fav-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 32px 0 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.fav-heading::before {
+  content: "";
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.fav-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.fav-group {
+  padding: 18px 22px 20px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.fav-group-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.fav-list {
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 2;
+  color: var(--text);
+}
+
+.fav-list .nowrap { white-space: nowrap; }
+
+.fav-list li::marker { content: "❄ "; color: var(--accent-2); font-size: 0.8em; }
+
+/* ---------- スマホ ---------- */
+@media (max-width: 640px) {
+  /* ヘッダーは1行 */
+  :root { --header-h: 56px; }
+  .header-inner { height: 56px; gap: 6px; padding: 0 14px; }
+  /* スマホではポートフォリオ名を少し小さく、長いときは「…」で切る */
+  .site-title { font-size: 0.85rem; min-width: 0; }
+  .site-title-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabs { gap: 2px; }
+  /* ボタンが3つになったので詰める */
+  .tab { padding: 4px 6px 4px 16px; font-size: 0.78rem; letter-spacing: 0.03em; }
+  .tab::before { left: 5px; font-size: 0.55rem; }
+  .theme-toggle { width: 36px; height: 36px; font-size: 1rem; }
+  main.container { padding-top: 32px; }
+  .hero { padding: 36px 22px 28px; }
+  .profile { flex-direction: column; text-align: center; gap: 16px; }
+  .hero-catch { text-align: center; }
+  .work-card { grid-template-columns: 1fr; }
+  /* スマホは画像を3列まで、1枚のときは横いっぱい */
+  .work-gallery { grid-template-columns: repeat(min(var(--cols, 3), 3), minmax(0, 1fr)); }
+  .work-gallery[data-count="1"] { max-width: none; }
+  .lightbox-nav { width: 40px; height: 40px; }
+  .lightbox-prev { left: 8px; }
+  .lightbox-next { right: 8px; }
+  .works-scroller > .work-tile { flex-basis: 72%; }
+  /* 好きなもの: スマホでは縦に並べる */
+  .fav-groups { grid-template-columns: 1fr; gap: 14px; }
+  .works-scroller { gap: 14px; }
+  .work-thumb-wrap { min-height: 0; aspect-ratio: 16 / 9; }
+  .work-media-row { grid-template-columns: 1fr; }
+  .work-body { padding: 20px; }
+  .featured-body { padding: 18px 20px 20px; }
+  .featured-title { font-size: 1.3rem; }
+  .town { height: 150px; }
+}
+
+/* 動きを減らす設定の人にはアニメーションを切る(雪も止まる) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
